@@ -67,6 +67,7 @@ jobs:
       uses: actions/download-artifact@v8
     - name: Create repo files
       run: |
+        ls -lR
         mkdir -p repo
         cp artifact-*/*.pkg.tar.gz repo/
         cd repo
