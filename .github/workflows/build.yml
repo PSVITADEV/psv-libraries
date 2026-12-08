@@ -62,14 +62,13 @@ jobs:
     container: ghcr.io/psvitadev/psv-toolchain:latest
 
     steps:
-    - uses: actions/checkout@v7
     - name: Download artifacts
       uses: actions/download-artifact@v8
     - name: Create repo files
       run: |
         ls -lR
         mkdir -p repo
-        cp artifact-*/*.pkg.tar.gz repo/
+        cp artifact-*/*.pkg.tar.gz *.pkg.tar.gz repo/
         cd repo
         ${PSVITADEV}/share/pacman/bin/repo-add psv-libraries.db.tar.gz *.pkg.tar.gz
         mv psv-libraries.db.tar.gz psv-libraries.db
