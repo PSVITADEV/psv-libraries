@@ -30,6 +30,9 @@ jobs:
     needs: [prepare_jobs]
     runs-on: ubuntu-latest
     container: ghcr.io/psvitadev/psv-toolchain:latest
+    defaults:
+        run:
+            working-directory: /build
     strategy:
       fail-fast: false
       matrix:
@@ -59,6 +62,9 @@ jobs:
     needs: [prepare_jobs, build]
     runs-on: ubuntu-latest
     container: ghcr.io/psvitadev/psv-toolchain:latest
+    defaults:
+        run:
+            working-directory: /build
 
     steps:
     - uses: actions/checkout@v7
