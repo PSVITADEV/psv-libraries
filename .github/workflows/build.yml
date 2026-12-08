@@ -30,6 +30,8 @@ jobs:
     needs: [prepare_jobs]
     runs-on: ubuntu-latest
     container: ghcr.io/psvitadev/psv-toolchain:latest
+    env:
+      GITHUB_WORKSPACE: /build
     defaults:
         run:
             working-directory: /build
@@ -62,6 +64,8 @@ jobs:
     needs: [prepare_jobs, build]
     runs-on: ubuntu-latest
     container: ghcr.io/psvitadev/psv-toolchain:latest
+    env:
+      GITHUB_WORKSPACE: /build
     defaults:
         run:
             working-directory: /build
