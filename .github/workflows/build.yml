@@ -40,8 +40,8 @@ jobs:
     - name: Build packages
       run: |
         for f in ${{ matrix.packages }}; do
-          cd $f
           chown -R build:build $f
+          cd $f
           sudo -u build PATH="${PATH}" PSVITADEV="${PSVITADEV}" "${PSVITADEV}/bin/psv-makepkg" --noconfirm --noprogressbar
           sudo -u build PATH="${PATH}" PSVITADEV="${PSVITADEV}" "${PSVITADEV}/bin/psv-pacman" -U --noconfirm *.pkg.tar.gz
           cd ..
