@@ -1,0 +1,22 @@
+pkgname=stb
+pkgver=20261119git
+pkgrel=1
+pkgdesc="A collection of single-file public domain libraries for C/C++"
+arch=(any)
+url="https://github.com/nothings/stb"
+license=('custom:Public-Domain or MIT')
+groups=('psv-libraries')
+depends=()
+makedepends=()
+optdepends=()
+source=("git+https://github.com/nothings/stb.git#commit=6b5799bae8a1fe3792691ef4b72ae26434c3e799")
+sha256sums=('SKIP')
+
+package() {
+    cd "stb"
+    mkdir -m 755 -p "$pkgdir/arm-vita-eabi/include/"
+    install -m 644 *.h "$pkgdir/arm-vita-eabi/include/"
+
+    mkdir -m 755 -p "$pkgdir/arm-vita-eabi/share/licenses/$pkgname"
+    install -m 644 LICENSE "$pkgdir/arm-vita-eabi/share/licenses/$pkgname"
+}
