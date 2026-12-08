@@ -30,11 +30,6 @@ jobs:
     needs: [prepare_jobs]
     runs-on: ubuntu-latest
     container: ghcr.io/psvitadev/psv-toolchain:latest
-    env:
-      GITHUB_WORKSPACE: /build
-    defaults:
-        run:
-            working-directory: /build
     strategy:
       fail-fast: false
       matrix:
@@ -46,8 +41,9 @@ jobs:
       run: |
         for f in ${{ matrix.packages }}; do
           cd $f
-          psv-makepkg --noconfirm --noprogressbar
-          psv-pacman -U --noconfirm *.pkg.tar.gz
+          chown -R build:build $f
+          sudo -u build PATH="${PATH}" PSVITADEV="${PSVITADEV}" "${PSVITADEV}/bin/psv-makepkg" --noconfirm --noprogressbar
+          sudo -u build PATH="${PATH}" PSVITADEV="${PSVITADEV}" "${PSVITADEV}/bin/psv-pacman" -U --noconfirm *.pkg.tar.gz
           cd ..
         done
     - name: Store package
@@ -64,11 +60,6 @@ jobs:
     needs: [prepare_jobs, build]
     runs-on: ubuntu-latest
     container: ghcr.io/psvitadev/psv-toolchain:latest
-    env:
-      GITHUB_WORKSPACE: /build
-    defaults:
-        run:
-            working-directory: /build
 
     steps:
     - uses: actions/checkout@v7
