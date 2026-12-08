@@ -56,7 +56,7 @@ jobs:
         path: ${{ env.PACKAGE }}/*.pkg.tar.gz
 
   package_repo:
-    if: contains(github.ref,'refs/heads/master')
+    if: contains(github.ref,'refs/heads/main')
     needs: [prepare_jobs, build]
     runs-on: ubuntu-latest
     container: ghcr.io/psvitadev/psv-toolchain:latest
@@ -80,7 +80,7 @@ jobs:
         path: repo/
 
   publish_repo:
-    if: contains(github.ref,'refs/heads/master')
+    if: contains(github.ref,'refs/heads/main')
     needs: [package_repo]
     runs-on: ubuntu-latest
     environment:
