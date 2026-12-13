@@ -3,8 +3,6 @@ name: Packages
 on:
   push:
   pull_request:
-  repository_dispatch:
-    types: [run_build]
 
 permissions:
   contents: read
